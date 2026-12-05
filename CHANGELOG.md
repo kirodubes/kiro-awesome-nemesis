@@ -6,6 +6,7 @@
 - **App menu icon on the bar** (Erik): a grid icon at the left of the bar opens the app menu of the leftwm edition,
   the same rofi `launcher2.rasi` that Super+D already opened. The bar had no menu icon before.
 - **See-through terminal** (Erik): every terminal key (super+Return, super+T, KP_Enter, F12, ctrl+alt+Return/T) starts alacritty at 85% opacity, like bspwm and hlwm. KiroTux ISOs have no Kiro alacritty config, so it was opaque.
+- **Terminal keys start plain `alacritty` again** (Erik): `-o window.opacity=0.85` overrode the user's own alacritty config, so an opacity chosen in alacritty-tweak-tool would be ignored. The see-through default now comes from `/etc/alacritty/alacritty.toml` in kiro-system-files, which alacritty reads only when the user has no config.
 
 ### Technical Details
 - Only in the shipped theme `multicolor` (`themes[3]` in `rc.lua`): a `wibox.widget.textbox` with U+F00A in

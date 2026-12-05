@@ -126,7 +126,7 @@ local editorgui         = "code"
 local filemanager       = "thunar"
 local mailclient        = "evolution"
 local mediaplayer       = "spotify"
-local terminal          = "alacritty -o window.opacity=0.85"   -- see-through: KiroTux ISOs have no Kiro alacritty config
+local terminal          = "alacritty"
 local virtualmachine    = "virtualbox"
 local virtmanager       = "virt-manager"
 
