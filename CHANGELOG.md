@@ -8,7 +8,9 @@
 
 ### Technical Details
 - Only in the shipped theme `multicolor` (`themes[3]` in `rc.lua`): a `wibox.widget.textbox` with U+F00A in
-  "Font Awesome 7 Free Solid", first in the left widgets, left click spawns the same rofi command as Super+D.
+  "JetBrainsMono Nerd Font", first in the left widgets, left click spawns the same rofi command as Super+D.
+  Not Font Awesome 7: Arch ships it as WOFF2 files, which pango does not use (it drew a "missing glyph" box on
+  picard). The recipe depends on `ttf-jetbrains-mono-nerd`.
 
 ### Files Modified
 - `etc/skel/.config/awesome/themes/multicolor/theme.lua`
