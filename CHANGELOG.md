@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **App menu icon on the bar** (Erik): a grid icon at the left of the bar opens the app menu of the leftwm edition,
+  the same rofi `launcher2.rasi` that Super+D already opened. The bar had no menu icon before.
+
+### Technical Details
+- Only in the shipped theme `multicolor` (`themes[3]` in `rc.lua`): a `wibox.widget.textbox` with U+F00A in
+  "Font Awesome 7 Free Solid", first in the left widgets, left click spawns the same rofi command as Super+D.
+
+### Files Modified
+- `etc/skel/.config/awesome/themes/multicolor/theme.lua`
+
 ## 2026.12.03
 
 ### What Changed
