@@ -7,6 +7,8 @@
   the same rofi `launcher2.rasi` that Super+D already opened. The bar had no menu icon before.
 - **See-through terminal** (Erik): every terminal key (super+Return, super+T, KP_Enter, F12, ctrl+alt+Return/T) starts alacritty at 85% opacity, like bspwm and hlwm. KiroTux ISOs have no Kiro alacritty config, so it was opaque.
 - **Terminal keys start plain `alacritty` again** (Erik): `-o window.opacity=0.85` overrode the user's own alacritty config, so an opacity chosen in alacritty-tweak-tool would be ignored. The see-through default now comes from `/etc/alacritty/alacritty.toml` in kiro-system-files, which alacritty reads only when the user has no config.
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
 
 ### Technical Details
 - Only in the shipped theme `multicolor` (`themes[3]` in `rc.lua`): a `wibox.widget.textbox` with U+F00A in
@@ -14,9 +16,11 @@
   Not Font Awesome 7: Arch ships it as WOFF2 files, which pango does not use (it drew a "missing glyph" box on
   picard). The recipe depends on `ttf-jetbrains-mono-nerd`.
 - `local terminal = "alacritty -o window.opacity=0.85"`; the KP_Enter and F12 keys use `terminal` instead of their own `"alacritty"`; the ctrl+alt+T help text says `alacritty`. fastcompmgr blends it. Tested on picard as newuser.
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
 
 ### Files Modified
 - `etc/skel/.config/awesome/themes/multicolor/theme.lua`, `etc/skel/.config/awesome/rc.lua`
+- `etc/skel/.config/awesome/rofi/colors.rasi`
 
 ## 2026.12.03
 
