@@ -5,15 +5,17 @@
 ### What Changed
 - **App menu icon on the bar** (Erik): a grid icon at the left of the bar opens the app menu of the leftwm edition,
   the same rofi `launcher2.rasi` that Super+D already opened. The bar had no menu icon before.
+- **See-through terminal** (Erik): every terminal key (super+Return, super+T, KP_Enter, F12, ctrl+alt+Return/T) starts alacritty at 85% opacity, like bspwm and hlwm. KiroTux ISOs have no Kiro alacritty config, so it was opaque.
 
 ### Technical Details
 - Only in the shipped theme `multicolor` (`themes[3]` in `rc.lua`): a `wibox.widget.textbox` with U+F00A in
   "JetBrainsMono Nerd Font", first in the left widgets, left click spawns the same rofi command as Super+D.
   Not Font Awesome 7: Arch ships it as WOFF2 files, which pango does not use (it drew a "missing glyph" box on
   picard). The recipe depends on `ttf-jetbrains-mono-nerd`.
+- `local terminal = "alacritty -o window.opacity=0.85"`; the KP_Enter and F12 keys use `terminal` instead of their own `"alacritty"`; the ctrl+alt+T help text says `alacritty`. fastcompmgr blends it. Tested on picard as newuser.
 
 ### Files Modified
-- `etc/skel/.config/awesome/themes/multicolor/theme.lua`
+- `etc/skel/.config/awesome/themes/multicolor/theme.lua`, `etc/skel/.config/awesome/rc.lua`
 
 ## 2026.12.03
 
