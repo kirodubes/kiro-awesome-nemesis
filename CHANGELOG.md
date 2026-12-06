@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.06
+
+### What Changed
+- **Volume tray: volctl (Kiro's own volctl-kiro) instead of volumeicon.** autostart.sh started `volumeicon`. volumeicon is out: Kiro has its own
+  volume app now (Erik, 2026-12-06), and the riker test of 2026-12-06 found volumeicon was never installed, so the
+  session had no volume icon at all. ATT and the ISO already install `volctl` for this edition.
+
+### Technical Details
+- volctl 1.x only offers a StatusNotifierItem icon and this tray is XEmbed, so `snixembed --fork` starts first
+  (guarded: only when installed and not yet running), the same block chadwm, ohmychadwm, dusk and qtile use.
+
+### Files Modified
+- `etc/skel/.config/awesome/autostart.sh`
+
 ## 2026.12.05
 
 ### What Changed
